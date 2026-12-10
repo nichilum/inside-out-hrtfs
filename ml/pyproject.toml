@@ -6,6 +6,7 @@ readme = "README.md"
 authors = []
 requires-python = ">=3.13"
 dependencies = [
+    "hartufo",
     "pyfar>=0.8.1",
     "sofar>=1.3.0",
     "torch>=2.14.1",
@@ -27,3 +28,4 @@ torch = [
 torchvision = [
     { index = "pytorch-cu130", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
 ]
+hartufo = { url = "https://github.com/jpauwels/hartufo/archive/dev.zip" }
