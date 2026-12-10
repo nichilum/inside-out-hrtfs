@@ -36,6 +36,10 @@
               stdenv.cc.cc.lib
               zlib
               pkg-config
+              libsForQt5.wrapQtAppsHook
+              (python313Packages.matplotlib.override { # https://discourse.nixos.org/t/python-matplotlib-cant-show-plot-in-nixos/52562/3
+                enableQt = true;
+              })
             ];
             env = {
               UV_PYTHON = "${pkgs.python313}/bin/python3";
