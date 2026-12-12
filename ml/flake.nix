@@ -30,6 +30,7 @@
         {
           default = pkgs.mkShell {
             packages = with pkgs; [
+              ruff
               uv
               python313
               stdenv.cc
@@ -37,7 +38,8 @@
               zlib
               pkg-config
               libsForQt5.wrapQtAppsHook
-              (python313Packages.matplotlib.override { # https://discourse.nixos.org/t/python-matplotlib-cant-show-plot-in-nixos/52562/3
+              (python313Packages.matplotlib.override {
+                # https://discourse.nixos.org/t/python-matplotlib-cant-show-plot-in-nixos/52562/3
                 enableQt = true;
               })
             ];
@@ -51,6 +53,9 @@
                 pkgs.zlib
               ]
               + ":/run/opengl-driver/lib"; # https://wiki.nixos.org/wiki/OpenGL
+            shellHook = ''
+              uv sync
+            '';
           };
         }
       );
