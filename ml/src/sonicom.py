@@ -8,13 +8,13 @@ DOMAIN = "time"
 
 
 class SonicomData:
-    def __init__(self, side):
+    def __init__(self, side, subject_ids=None):
         self.side = side
         self.sonicom = Sonicom(
             (BASE_DIR / f"sonicom_{side}").as_posix(),
             HrirSpec(DOMAIN, side),
             download=True,
-            subject_ids="random20",
+            subject_ids=subject_ids,
         )
 
     @property

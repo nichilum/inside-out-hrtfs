@@ -20,6 +20,7 @@ perm = rng.permutation(sdl.features.shape[0])
 n_val = max(1, len(perm) // 5)
 val_idx, train_idx = perm[:n_val], perm[n_val:]
 
+print(sdl.features.shape)
 
 train_loader = DataLoader(
     SofaDataset(sdl.features[train_idx], sdl.positions), batch_size=None, shuffle=True
@@ -53,7 +54,7 @@ def run_epoch(loader, train):
     return total / len(loader)
 
 
-for epoch in range(10):
+for epoch in range(51):
     tr = run_epoch(train_loader, True)
     va = run_epoch(val_loader, False)
     if epoch % 5 == 0 or epoch == 1:
